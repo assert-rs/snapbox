@@ -759,6 +759,8 @@ pub struct Filesystem {
     pub(crate) cwd: Option<std::path::PathBuf>,
     /// Sandbox base
     pub(crate) base: Option<std::path::PathBuf>,
+    /// Run in a temporary copy of the base directory (empty if no base is set).
+    /// Defaults to true if the case has a sibling `*.out/` directory.
     pub(crate) sandbox: Option<bool>,
 }
 

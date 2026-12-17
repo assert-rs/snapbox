@@ -239,6 +239,7 @@
           ]
         },
         "sandbox": {
+          "description": "Run in a temporary copy of the base directory (empty if no base is set).\nDefaults to true if the case has a sibling `*.out/` directory.",
           "type": [
             "boolean",
             "null"

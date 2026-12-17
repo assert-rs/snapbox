@@ -172,22 +172,27 @@
 //!
 //! ### `*.in/`
 //!
-//! When present, this will automatically be picked as the CWD for the command.
+//! Unless you set `fs.cwd` or `fs.base`, an unsandboxed command runs directly in `*.in/`
+//! when it exists, or in the test runner's current working directory otherwise. Files written there
+//! remain after the test. Set `fs.sandbox = true` in the case's TOML if the command needs
+//! to write scratch files, even when there is no input fixture or expected output.
 //!
-//! `.keep` files will be ignored but their parent directories will be created.
+//! With sandboxing enabled, trycmd runs the case in a temporary working directory. It copies
+//! the contents of `*.in/` there if present and otherwise starts with an empty directory.
+//! Relative paths resolve from this directory. The command retains its usual filesystem permissions.
+//! In normal test runs, trycmd removes the temporary directory after checking the case.
+//! In [dump mode](#workflow), it keeps the files for inspection.
 //!
-//! Tests are assumed to not modify files in `*.in/` unless an `*.out/` is provided or
-//! `fs.sandbox = true` is set in the `.toml` file.
+//! `.keep` files in a fixture are ignored but their parent directories will be created.
 //!
 //! ### `*.out/`
 //!
-//! When present, each file in this directory will be compared to generated or modified files.
+//! When present, this directory enables `fs.sandbox` by default. Each file in `*.out/`
+//! is compared to its counterpart in the sandbox. Additional generated files are ignored.
 //!
 //! See also "Eliding Content" for `.stdout`
 //!
 //! `.keep` files will be ignored.
-//!
-//! Note: This implies `fs.sandbox = true`.
 //!
 //! ## Examples
 //!
